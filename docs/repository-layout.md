@@ -20,6 +20,7 @@ skills/                Claude Code skills, one directory per skill (<name>/SKILL
                          kb-lint-forebrief.py        verbatim-rationale check
                          fixtures/kb-lint/           fixtures for the enforcement channels
                          fixtures/forebrief-lint/    fixtures for the verbatim rule
+                         fixtures/engineering-contracts/  executable contract/build examples
                          test-kb-lint.sh             runs the kb-lint fixture suite
                          test-ratchet.sh             runs the ratchet suite
                          test-plan-check.sh          runs the plan-check suite
@@ -32,6 +33,7 @@ skills/                Claude Code skills, one directory per skill (<name>/SKILL
   forebrief/           Skill and public wire references for forebrief decision sessions
 sync-skills.sh         Installs/checks selected skill links for Claude and/or Codex
 tools/skill-check.py   Validates public skill metadata and shipped references
+tools/test-engineering-contracts.py  Runs contract/build examples and negative controls
 GETTING-STARTED.md     Bootstrap prompts and the KB-usage enforcement stack
 templates/
   kb/                  Knowledge base directory template (agent-optimised structure)
@@ -88,6 +90,14 @@ error code, so an unrelated broken link cannot mask a regression.
 carry the human's own words, not an agent's paraphrase of them.
 
 ## Collaboration and release validation
+
+The [engineering contract examples](../skills/spec-driven-dev/references/interaction-contracts.md)
+and [clean construction example](../skills/spec-driven-dev/references/build-integrity.md)
+run in the normal Python suite discovery. They exercise real SQLite, a checked
+memory substitute, failed acknowledgements and isolated artifact execution.
+Their deliberately broken cases verify that drift, hidden inputs and forbidden
+imports fail the same checks that accept the valid examples. They are teaching
+fixtures, not new generic harness gates.
 
 - [Concurrent agents](concurrent-agents.md): atomic claims, resources, integration and recovery.
 - [Human checkpoints](alignment.md): coordinator-owned Inbrief and final Backbrief.

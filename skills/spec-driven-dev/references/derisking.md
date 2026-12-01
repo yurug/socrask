@@ -77,6 +77,8 @@ For each open risk, in order of probability times impact:
    version of the product. Keep it on a throwaway branch or in a scratch directory,
    never in the source tree. The register keeps the answer, not the code. Stage 4
    rewrites what it needs, under the code rules.
+   If a provider behavior remains load-bearing, rewrite the probe as a maintained
+   contract test, record its version and limits in `kb/external/`, and re-run it on upgrades.
 4. **Record the answer** in the register: the risk is retired, with the evidence
    (a test, a measurement, a report, an `external/` note), or it is larger than
    thought.

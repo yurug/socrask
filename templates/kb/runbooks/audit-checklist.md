@@ -42,10 +42,12 @@ Does NOT cover: how to fix findings (see conventions/ files for guidance).
 
 - [ ] Every module has unit tests that call its interface directly
 - [ ] Every case of each public contract (each result kind, each error, each boundary) has a unit test
-- [ ] Every property in `properties/` has at least 2 tests
+- [ ] Every property has tests for meaningful outcomes and failures; coverage gaps are reviewed
 - [ ] Every edge case in `properties/edge-cases.md` has a dedicated test
 - [ ] Every error type has an error-path test
-- [ ] At least one integration test hits the real external API
+- [ ] Real external contracts are validated within authorized access; missing evidence is explicit
+- [ ] Doubles have a stated purpose and limits; important fakes satisfy the relevant real contract
+- [ ] Dependency upgrades re-run retained learning/contract tests
 - [ ] Property-based tests exist for critical invariants
 - [ ] Test names include property references
 
@@ -84,6 +86,15 @@ Does NOT cover: how to fix findings (see conventions/ files for guidance).
 - [ ] Every data model field matches `spec/data-model.md`
 - [ ] Every error type matches `spec/error-taxonomy.md`
 - [ ] Config format matches `spec/config-and-formats.md`
+
+## 8. Changed architecture and delivery boundaries
+
+- [ ] Material interactions state ordering, failure, cancellation and effect guarantees
+- [ ] Conflicting assembly assumptions were probed before dependent work
+- [ ] Consequential choices compare concrete interfaces against measurable driver scenarios
+- [ ] Interface retirement accounts for lagging consumers and incomplete visibility
+- [ ] Build changes pass the declared clean reconstruction and artifact checks
+- [ ] Changed dependency boundaries have an enforced rule or a named review limitation
 
 ## Agent notes
 > Run this checklist after each implementation phase and after quality audits.

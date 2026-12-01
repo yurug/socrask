@@ -30,6 +30,8 @@ related: [by-task, glossary]
 |-------------------------------|------------------------------------------------------------------|
 | Implement a new module        | `indexes/by-task.md#implement`, `conventions/code-style.md`, `architecture/overview.md` |
 | Implement an API integration  | `indexes/by-task.md#implement`, `external/INDEX.md`, relevant `external/<sdk>.md` |
+| Change an interface or architecture | `indexes/by-task.md#implement`, `architecture/overview.md`, `architecture/drivers.md`, relevant ADR |
+| Change a build or package     | `conventions/build.md`, `conventions/tools.md`, `conventions/testing-strategy.md` |
 | Security audit                | `runbooks/audit-checklist.md`, `conventions/error-handling.md`, `architecture/overview.md` |
 | Debug an issue                | `indexes/by-task.md#debug`, relevant `domain/` file              |
 | Write or fix tests            | `indexes/by-task.md#test`, `conventions/testing-strategy.md`, `properties/INDEX.md` |

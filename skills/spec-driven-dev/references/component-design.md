@@ -65,6 +65,8 @@ component is also the easiest one to state a model for.
 9. **Data outlives code.** Every persisted format and protocol carries a
    version. Each version change comes with a migration. Readers tolerate fields
    they do not know. Decide a data shape as an ADR before code writes it.
+   For independently upgraded consumers, follow [interface evolution](interface-evolution.md);
+   verify compatibility rather than assuming old readers tolerate new fields.
 10. **Observable by design.** Log structured events at component boundaries:
     the operation, a correlation ID, an input identifier, the result. A failure
     in production can then be traced to its operation and input without reading
@@ -111,6 +113,10 @@ The Phase 5 review asks, for each changed component:
 - Does the result depend on anything not passed in?
 - Does this change a persisted format without a version and a migration?
 - Can a failure here be traced from the logs?
+- Do both sides share the [interaction assumptions](interaction-contracts.md),
+  including the commit boundary and what a timeout or cancellation leaves behind?
+- Can the [operation's contract remove an unnecessary error](design-decisions.md)
+  without hiding a real failure or changing the intended outcome?
 
 ## What is not checked
 

@@ -18,6 +18,14 @@ Engineer: forebrief:[card-id]
 
 ## Drivers
 [For each driver: still a requirement? still served? by what?]
+[For a consequential choice: concrete alternatives, quality scenarios and evidence;
+state whether each claim was measured, estimated or remains untested.]
+
+## Changed boundaries
+[Interaction assumptions, relevant execution/deployment views, commit and failure
+semantics, and their tests. For changed interfaces: consumer visibility, remaining
+migrations and removal evidence. For structural/build changes: actual dependency
+check results and clean reconstruction evidence, with limits. Omit unaffected items.]
 
 ## Signals
 [Each arch-check signal and its explanation.]

@@ -115,10 +115,7 @@ retire its risks with fast experiments that loop back to the design (Phase 1.5),
 write the derisked plan slowly and rigorously (Phases 2–3), and execute efficiently
 (Phases 4–7). Stages: [references/derisking.md](references/derisking.md).
 
-Run this process iteratively, one feature (or small set) at a time, producing a working
-product at the end of each iteration cycle. Iteration is not optional — the more we can
-decompose work into tasks with a clear definition of done, the better. On re-invocation,
-Phase 0 skips what already passed for this cycle; each cycle runs its own stages 1–5.
+Run bounded features; Phase 0 resumes the current cycle or starts the next design and validation cycle.
 
 ## Phase 0: Orient
 
@@ -324,9 +321,12 @@ Create `kb/plan.md` — incremental implementation plan:
 - **Design components by [references/component-design.md](references/component-design.md)**:
   generality, DRY, hiding, a de Bruijn kernel for critical outputs, minimal state. Prove
   stable kernels beside the slices ([references/formal-assurance.md](references/formal-assurance.md)).
+- For consequential structural choices use [design comparisons](references/design-decisions.md).
+  Before integration, check [interaction contracts](references/interaction-contracts.md);
+  for independently upgraded consumers, plan [interface evolution](references/interface-evolution.md).
+  For build or boundary changes, use [build integrity](references/build-integrity.md).
 - **Every step carries a proof sketch** (`Proof:`): the model invariant it preserves, the
   argument and the refinement map. Read [references/proof-ready-design.md](references/proof-ready-design.md).
-- Each step must produce observable progress (new command, new behavior)
 - For each step, name the **single biggest unknown** ("what if X doesn't work?") in the
   step's acceptance criteria. Phase 4 will prove that piece works first. A high unknown
   that no `kb/risks.md` row covers means the derisking loop missed it: return to Phase 1.5.

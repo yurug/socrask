@@ -30,6 +30,18 @@ owns operational status. Reconcile new feedback into it before starting another 
 
 **Key questions this answers:** What does this module do? What invariants must it maintain? What are the SDK constraints?
 
+### Change an interface or structural boundary
+1. `architecture/overview.md` -- dependencies, interaction contracts and relevant runtime views
+2. `architecture/drivers.md` -- quality scenarios and evidence
+3. Relevant `architecture/decisions/` ADR -- concrete alternatives, consumers and transition
+4. Relevant `external/<sdk>.md` -- retained contracts and assembly assumptions
+5. `conventions/build.md` -- language-specific enforcement of changed boundaries
+
+### Change a build or package
+1. `conventions/build.md` -- declared inputs, isolation and comparison level
+2. `conventions/tools.md` -- commands actually run in CI/delivery
+3. `conventions/testing-strategy.md` -- checks against the produced artifact
+
 ---
 
 ## `audit`
@@ -52,10 +64,11 @@ owns operational status. Reconcile new feedback into it before starting another 
 ## `test`
 
 ### Write or fix tests
-1. `conventions/testing-strategy.md` -- test levels, mocking rules
+1. `conventions/testing-strategy.md` -- observable contracts, real dependencies and justified doubles
 2. `properties/functional.md` -- invariants to test
 3. `properties/edge-cases.md` -- boundary conditions to cover
 4. `spec/error-taxonomy.md` -- error paths to test
+5. Relevant `external/<sdk>.md` -- retained learning tests when changing a dependency
 
 **Key questions this answers:** What must be tested? At what level? What edge cases exist?
 

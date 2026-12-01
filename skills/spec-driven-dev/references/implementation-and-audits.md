@@ -222,8 +222,9 @@ comments that hold only KB IDs.
 - Test names start with property reference: `"P4: roundtrip preserves fields"`
 - Each invariant the step's proof sketch cites gets a property-based test named by its ID:
   `"I2: cursor never decreases"`
-- At least one test per function
-- Mutation testing to improve quality of tests
+- Follow the project's testing strategy: observable behavior, real dependencies
+  when suitable, justified doubles and retained provider contracts on upgrades.
+- Use coverage and mutation testing to find meaningful gaps; avoid quotas per function.
 
 **No case leak:** never make a general rule specific so that an acceptance case passes.
 A branch on the case's name, a fixture, or a value copied from its data makes the case
@@ -259,7 +260,7 @@ with a model capable of adversarial judgment. Give the reviewer the original req
 contract and artifacts before the author's explanation. Delegate independent read-only
 reviews when authorized and useful; seven parallel agents are not a quality criterion.
 
-1. **Test gap analysis**: for each feature/property/edge-case — is it tested? Write missing tests to get full code coverage.
+1. **Test gap analysis**: for each feature/property/edge-case, test meaningful outcomes and failures. Inspect uncovered behavior; a coverage number alone is not acceptance.
 2. **Security**: credentials, input validation, data exposure, injection risks
 3. **Performance**: API call efficiency (check against kb/external/ request budgets), pagination, async patterns
 4. **UX**: error messages, help text, progress indicators, exit codes
@@ -269,6 +270,9 @@ reviews when authorized and useful; seven parallel agents are not a quality crit
    [component design](component-design.md#the-principles)?
 7. **Provability**: is there a property from `kb/properties/` that explains why this change is correct?
 8. **Component design**: the review questions in [component design](component-design.md#review-questions).
+   For changed protocols or public interfaces, review [interaction contracts](interaction-contracts.md)
+   and [interface evolution](interface-evolution.md). For build or boundary changes,
+   run the project's [reconstruction and dependency checks](build-integrity.md).
 9. **Cold read**: give a fresh reviewer each changed file alone, without the KB, the task
    or the author's explanation. Ask the six questions of
    [the cold read](explaining-code.md#the-cold-read): the problem, the idea and the

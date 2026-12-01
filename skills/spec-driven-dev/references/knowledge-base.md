@@ -102,14 +102,20 @@ mkdir -p kb/indexes kb/domain kb/spec kb/models kb/properties \
    checker nobody has written yet.
 5. **`kb/architecture/overview.md`** — module structure, DI pattern, dependency graph, error hierarchy;
    per component: interface, hidden decision, owned state, authority (component table);
-   **`kb/architecture/drivers.md`** — the requirements that shape the structure. Then
+   Include relevant [interaction contracts](interaction-contracts.md), runtime views
+   and enforcing commands for material dependency rules.
+   **`kb/architecture/drivers.md`** — requirements and measurable comparison scenarios. Then
    **`kb/architecture/critical-core.md`** — critical outputs and their kernels
    ([component design](component-design.md)); `core-check.py` checks it
-6. **`kb/architecture/decisions/`** — at least 2 ADRs for significant design choices
+6. **`kb/architecture/decisions/`** — an ADR for each consequential design choice
    - Format: Context, Decision, Consequences, What this means for implementers,
      What this does not cover (adjacent decisions not made here; what breaks if the context changes)
+   - Use [concrete alternatives](design-decisions.md) and an
+     [interface transition](interface-evolution.md) when the change warrants them.
 7. **`kb/external/`** — MANDATORY: one file per third-party SDK/API
    - Document ACTUAL RUNTIME BEHAVIOR: lazy-loading, pagination, rate limits, batching
+   - Retain contract tests for relied-on behavior, with provider version, evidence
+     and limits; re-run them on dependency upgrades.
    - Compute REQUEST BUDGET: for realistic workload, how many API calls?
    - If budget > 100 calls for a basic operation, mandate bulk-fetch-then-join in architecture
    - **A load-bearing dependency a research report recommends gets DECIDED before it is
@@ -122,6 +128,7 @@ mkdir -p kb/indexes kb/domain kb/spec kb/models kb/properties \
      package of that engine to bundle and which of its modes to use — both presupposing
      the choice nobody made.
 8. **`kb/conventions/`** — code-style.md, error-handling.md, testing-strategy.md,
+   build.md for [reconstruction and dependency checks](build-integrity.md) when relevant,
    observability.md (event format, boundary events, metrics; from the template),
    method.md (the project's own method rules, from the template), tools.md (the
    project's deterministic tools, from the template; [deterministic tools](deterministic-tools.md))

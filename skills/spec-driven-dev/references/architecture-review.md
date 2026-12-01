@@ -34,6 +34,13 @@ Run it on the judgment tier, and consult the engineer through a forebrief card.
 1. Run `python3 tools/arch-check.py --report`. Read the signals and hotspots.
 2. Check each driver. Is it still a requirement? Does the structure still serve it?
    A new requirement from the roadmap or the external sources is a new driver.
+   For consequential choices, compare concrete alternatives against the measured
+   scenarios in [design decisions](design-decisions.md); distinguish untested claims.
+   Check changed [interaction contracts](interaction-contracts.md), relevant runtime
+   views and [interface transitions](interface-evolution.md). An uncertain outcome
+   after a timeout is not proof that an effect never happened.
+   Run the declared [dependency checks](build-integrity.md) on actual code; review
+   their uncovered edges. Inspect migration progress and consumer visibility.
 3. Run `python3 tools/core-check.py --report` when the project declares
    kernels. For each candidate, decide with the engineer: stay at A0, or
    promote by a roadmap task ([formal assurance](formal-assurance.md)).

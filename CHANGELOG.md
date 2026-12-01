@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.31.0 — 2026-12-01
+
+Engineering guidance covers dependency contracts, interface changes and build evidence.
+
+- Tests select real dependencies or justified doubles. Retained contracts run on
+  upgrades; coverage guides review instead of imposing a test count.
+- Interaction contracts expose incompatible assumptions before integration and
+  distinguish message delivery, commit and the final effect.
+- Interface transitions record consumers, migration ownership, compatibility and
+  removal evidence, including lagging clients and incomplete visibility.
+- Structural choices compare concrete interfaces against measurable quality
+  scenarios. The ADR retains tradeoffs and untested claims.
+- Build conventions declare inputs, clean reconstruction and dependency checks.
+  Local examples test replay, contract drift, hidden inputs and forbidden imports.
+
+Existing table and Forebrief payload formats remain valid. The architecture
+history checker still does not inspect code dependencies. Examples establish
+their local contracts, not reliability or adoption across other projects.
+
 ## 0.30.0 — 2026-11-18
 
 Installed tools now check the boundaries between kit adoption, team reservations

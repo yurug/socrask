@@ -101,6 +101,25 @@ The gate validates supplied evidence; it cannot authenticate adapters or prove t
 checker's interpretation of the user's intent. Use capable models as a reference,
 then optimize total cost per accepted task with controlled comparisons.
 
+## Engineering contracts
+
+The kit applies the engineering guidance where it changes a decision:
+
+- [Testing strategy](templates/kb/conventions/testing-strategy.md): real dependencies,
+  justified doubles and retained contract tests for upgrades.
+- [Interaction contracts](skills/spec-driven-dev/references/interaction-contracts.md):
+  compatible assumptions, cancellation, replay and evidence of the final effect.
+- [Interface evolution](skills/spec-driven-dev/references/interface-evolution.md):
+  coexistence, consumer migration and justified removal.
+- [Design comparisons](skills/spec-driven-dev/references/design-decisions.md):
+  concrete alternatives and measurable quality tradeoffs.
+- [Build integrity](skills/spec-driven-dev/references/build-integrity.md): clean
+  reconstruction and checks of actual dependency boundaries.
+
+Run `python3 tools/test-engineering-contracts.py` for local executable examples
+and negative controls. The complete local gate includes them. These examples
+validate their stated contracts; they do not prove adoption in other projects.
+
 ## Where it fits
 
 This kit implements the loop argued for in

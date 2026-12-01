@@ -14,9 +14,24 @@ date: YYYY-MM-DD
 ## Decision
 [What we chose and why]
 
+## Alternatives and quality evidence
+[For a consequential structural choice: two plausible interface sketches and
+representative uses, the complexity each imposes on callers, and the driver
+scenarios used to compare them. Link measured evidence or mark claims untested.
+Local changes within a settled design may omit this section with that reason.]
+
 ## Consequences
 **Positive:** ...
 **Negative / watch out for:** ...
+
+## Interface transition, when consumers upgrade independently
+- Consumers, owners and visibility limits: [known and unobservable users]
+- Coexistence and compatibility: [old/new states and their contract checks]
+- Migration owner, batches and ledger tasks: [include lagging consumers]
+- Removal condition and review date: [evidence; zero observed calls alone is
+  insufficient with incomplete visibility; cite any accepted support-policy risk]
+- Recovery and re-evaluation: [rollback/forward repair, data affected, exit cost
+  and trigger; identify irreversible steps before running them]
 
 ## What this means for implementers
 - [Concrete guidance for someone writing code based on this decision]

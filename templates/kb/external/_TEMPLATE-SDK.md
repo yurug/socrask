@@ -53,6 +53,19 @@ Does NOT cover: business logic built on top of this SDK (see `spec/` files).
 - e.g., "MUST bulk-fetch users/labels/states once, then join locally"
 - e.g., "MUST NOT access .assignee per issue -- use includes or pre-fetch"
 
+## Retained dependency contracts
+- Provider/SDK version and tested environment: [identity]
+- Behaviors actually relied on: [including undocumented behavior, if used]
+- Contract/learning test command: [maintained tests, re-run on upgrades]
+- Real-provider evidence and date: [result; unavailable access remains pending]
+- Substitutes and limits: [shared contract checks; unsupported behavior]
+- Upgrade action on divergence: [adapter/contract owner; dependent promotion waits]
+
+## Interaction assumptions, when relevant
+[Control/event-loop ownership, ordering, cancellation, timeout and retry semantics,
+transaction scope and capacity limits. Link the contract in architecture/overview.md
+and the probe that confirmed compatibility; do not infer it from matching types.]
+
 ## Agent notes
 > This file is critical for any code that calls the [system] API.
 > The request budget determines whether the architecture needs bulk-fetch-then-join.
